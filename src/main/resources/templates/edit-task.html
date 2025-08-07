@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Task</title>
+</head>
+<body>
+    <h1>Edit Task</h1>
+    <form th:action="@{/tasks/update/{id}(id=${task.id})}" th:object="${task}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <label for="description">Description:</label>
+        <input type="text" id="description" th:field="*{description}">
+        <br>
+        <label for="completed">Completed:</label>
+        <input type="checkbox" id="completed" th:field="*{completed}">
+        <br>
+        <button type="submit">Update Task</button>
+    </form>
+</body>
+</html>
